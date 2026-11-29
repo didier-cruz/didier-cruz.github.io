@@ -7,7 +7,7 @@ lang: en
 
 **Controller:** Didier Cruz
 **Application:** MoneyTracker (`com.melo.moneytracker`)
-**Last updated:** 23 November 2026 (app version 1.10)
+**Last updated:** 29 November 2026 (app version 1.11)
 
 ---
 
@@ -30,6 +30,12 @@ photo, the audio and the recognised text are not sent to anyone. To work, scanni
 uses Google Play services components that send Google technical usage metrics, and
 dictation downloads a speech-recognition model once from Hugging Face. Details
 below.
+
+**Since version 1.11 you can turn on automatic capture.** It is optional: if
+you give MoneyTracker notification access, it reads **only** Google Wallet
+purchase alerts and your bank's alerts by text message or Gmail, and puts them
+in "To review" so you don't have to type them. Everything happens **on your phone**;
+nothing it reads is sent to anyone. Details below.
 
 ## What data we collect
 
@@ -123,6 +129,8 @@ own device**:
 | Receipt photos | The app's private folder | Photos you attach to your movements (up to 6 per movement), including scanned receipts |
 | Dictation model | The app's private folder | The speech-recognition model (about 57 MB), only if you used "Dictate". It holds none of your data; it is deleted when you clear the app's data or uninstall it |
 | Temporary files | The app's private cache | A dictation recording (deleted once turned into text) and a scan's working copy (deleted on the next scan once older than 24 hours, when you clear the app's data, or when Android clears the cache) |
+| Automatic capture | Local database and the app's private storage | Alerts waiting in "To review" (amount, merchant, card, last 4 digits and time), which account goes with each card and, briefly, the alert text until the app interprets it. Only if you turned capture on |
+| Capture settings | Local app storage | The latest copy of the public settings file |
 | Your language choice | Local app storage | Only whether you picked Spanish or English |
 | Your choice about personalised ads | Local app storage (kept by Google's SDK) | Only if you were shown the consent form (Europe, UK, Switzerland) |
 
@@ -132,6 +140,48 @@ the information never leaves your phone.
 
 The app also has Android's automatic backup disabled (`allowBackup="false"`), so
 your financial data is not copied to Google's servers either.
+
+## Automatic capture from notifications
+
+Since version 1.11, in *Settings → Automatic capture* you can let MoneyTracker
+read your purchase alerts. It is **optional** and stays off until you turn it on.
+
+- **Which permission it uses.** Android's notification access. When you turn it
+  on, Android warns that the app will be able to read "all your notifications":
+  that is the system's general permission, but MoneyTracker **only does what this
+  section says**. You can remove it at any time from the same screen or from
+  Android's settings.
+- **What it reads.** Only **Google Wallet** purchase notifications; from the
+  **Google Messages** app, only text messages whose sender is a bank on a closed
+  list (today, Banco Agrícola and Banco Cuscatlán); and from **Gmail**, only the
+  notification of emails whose sender is a bank on that list (today, Banco
+  Promerica). For an email, the notification carries the subject and the start
+  of the message; the app does not open your mailbox or read the full email.
+- **What it doesn't read.** Every other notification is discarded **without
+  opening it**: chats, social media and any other app. In Messages and Gmail, the
+  app first checks who sent it; if it is not one of those banks, it **does not
+  read the message or the email**. Your personal texts and emails are never
+  read, stored or counted.
+- **What it keeps.** From each recognized alert: amount, merchant, card name,
+  last 4 digits (when the alert includes them) and time. The original text is kept briefly in the app's private
+  storage until the app interprets it, and then deleted. If you save a purchase,
+  the app remembers which account goes with that card (by its last 4 digits);
+  you can make it forget from the same screen.
+- **Nothing is saved as a transaction on its own.** What it reads waits in "To
+  review": you check it and decide what to save or discard. Anything you don't
+  confirm is deleted after 90 days.
+- **Nothing leaves your phone.** Reading and interpreting happen on the device.
+  No alert, amount or merchant is sent to the developer, to Google or to anyone
+  else.
+
+**Remote capture settings.** So that capture can be paused if it fails with a
+bank or a phone model, every few hours the app downloads a public settings file
+from `didier-cruz.github.io` (GitHub Pages). The download carries none of your
+data: no identifiers, amounts or anything from your notifications. As with any
+internet connection, GitHub receives the phone's IP address and handles it under
+its [privacy
+statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+It only happens in versions that include capture.
 
 ## Backing up your data
 
@@ -267,7 +317,11 @@ microphone permission, Google ML Kit's technical metrics and the dictation model
 download from Hugging Face; and the local backup reminder (version 1.9). 23 November 2026 — added
 "Report a problem": it opens a Google Forms form pre-filled with technical
 details, which asks you to sign in with Google and lets you attach screenshots
-or videos (version 1.10).
+or videos (version 1.10). 29 November 2026 — adds optional automatic capture
+from notifications, using Android's notification access, which only reads Google
+Wallet alerts and bank alerts by text message or Gmail and processes them on the
+phone; and the
+download of its public settings file from GitHub Pages (version 1.11).
 
 ## Contact
 
