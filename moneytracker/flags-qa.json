@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "capture": {
+    "enabled": true,
+    "minAppVersionCode": 0,
+    "banks": {
+      "wallet": true,
+      "agricola": true,
+      "cuscatlan": true
+    },
+    "disabledBrands": [],
+    "disabledAndroidSdks": []
+  }
+}
