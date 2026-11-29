@@ -33,8 +33,8 @@ below.
 
 **Since version 1.11 you can turn on automatic capture.** It is optional: if
 you give MoneyTracker notification access, it reads **only** Google Wallet
-purchase alerts and your bank's alert text messages, and puts them in "To
-review" so you don't have to type them. Everything happens **on your phone**;
+purchase alerts and your bank's alerts by text message or Gmail, and puts them
+in "To review" so you don't have to type them. Everything happens **on your phone**;
 nothing it reads is sent to anyone. Details below.
 
 ## What data we collect
@@ -151,15 +151,19 @@ read your purchase alerts. It is **optional** and stays off until you turn it on
   that is the system's general permission, but MoneyTracker **only does what this
   section says**. You can remove it at any time from the same screen or from
   Android's settings.
-- **What it reads.** Only **Google Wallet** purchase notifications and, from the
+- **What it reads.** Only **Google Wallet** purchase notifications; from the
   **Google Messages** app, only text messages whose sender is a bank on a closed
-  list (today, Banco Agrícola and Banco Cuscatlán).
+  list (today, Banco Agrícola and Banco Cuscatlán); and from **Gmail**, only the
+  notification of emails whose sender is a bank on that list (today, Banco
+  Promerica). For an email, the notification carries the subject and the start
+  of the message; the app does not open your mailbox or read the full email.
 - **What it doesn't read.** Every other notification is discarded **without
-  opening it**: chats, email, social media and any other app. In Messages, the
+  opening it**: chats, social media and any other app. In Messages and Gmail, the
   app first checks who sent it; if it is not one of those banks, it **does not
-  read the message**. Your personal texts are never read, stored or counted.
+  read the message or the email**. Your personal texts and emails are never
+  read, stored or counted.
 - **What it keeps.** From each recognized alert: amount, merchant, card name,
-  last 4 digits and time. The original text is kept briefly in the app's private
+  last 4 digits (when the alert includes them) and time. The original text is kept briefly in the app's private
   storage until the app interprets it, and then deleted. If you save a purchase,
   the app remembers which account goes with that card (by its last 4 digits);
   you can make it forget from the same screen.
@@ -315,7 +319,8 @@ download from Hugging Face; and the local backup reminder (version 1.9). 23 Nove
 details, which asks you to sign in with Google and lets you attach screenshots
 or videos (version 1.10). 29 November 2026 — adds optional automatic capture
 from notifications, using Android's notification access, which only reads Google
-Wallet alerts and bank text messages and processes them on the phone; and the
+Wallet alerts and bank alerts by text message or Gmail and processes them on the
+phone; and the
 download of its public settings file from GitHub Pages (version 1.11).
 
 ## Contact

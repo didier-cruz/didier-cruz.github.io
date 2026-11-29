@@ -35,8 +35,8 @@ modelo de reconocimiento de voz desde Hugging Face. Los detalles están abajo.
 
 **Desde la versión 1.11 puedes activar la captura automática.** Es opcional:
 si le das a MoneyTracker acceso a las notificaciones, lee **solo** los avisos de
-compra de Google Wallet y los SMS de alerta de tu banco, y los deja en «Por
-confirmar» para que no tengas que escribirlos. Todo ocurre **dentro de tu
+compra de Google Wallet y los avisos de tu banco por SMS o por Gmail, y los deja
+en «Por confirmar» para que no tengas que escribirlos. Todo ocurre **dentro de tu
 teléfono**; nada de lo que lee se envía a nadie. Los detalles están abajo.
 
 ## Qué datos se recopilan
@@ -165,15 +165,18 @@ hasta que tú la activas.
   general del sistema, pero MoneyTracker **solo usa lo que dice esta sección**.
   Puedes quitarlo cuando quieras desde la misma pantalla o desde los ajustes de
   Android.
-- **Qué lee.** Únicamente las notificaciones de compra de **Google Wallet** y,
-  de la app **Google Mensajes**, solo los SMS cuyo remitente es un banco de una
-  lista cerrada (hoy, Banco Agrícola y Banco Cuscatlán).
+- **Qué lee.** Únicamente las notificaciones de compra de **Google Wallet**; de
+  la app **Google Mensajes**, solo los SMS cuyo remitente es un banco de una
+  lista cerrada (hoy, Banco Agrícola y Banco Cuscatlán); y de **Gmail**, solo la
+  notificación de los correos cuyo remitente es un banco de esa lista (hoy,
+  Banco Promerica). De un correo, la notificación trae el asunto y el inicio del
+  mensaje; la app no abre tu buzón ni lee el correo completo.
 - **Qué no lee.** Cualquier otra notificación se descarta **sin abrirla**: chats,
-  correos, redes sociales y demás apps. De Mensajes, la app primero mira quién
-  envía; si no es uno de esos bancos, **no lee el mensaje**. Tus SMS personales
-  nunca se leen, se guardan ni se cuentan.
+  redes sociales y demás apps. De Mensajes y de Gmail, la app primero mira quién
+  envía; si no es uno de esos bancos, **no lee el mensaje ni el correo**. Tus SMS
+  y correos personales nunca se leen, se guardan ni se cuentan.
 - **Qué guarda.** De cada aviso reconocido: monto, comercio, nombre de la
-  tarjeta, últimos 4 dígitos y hora. El texto original se guarda un momento en
+  tarjeta, últimos 4 dígitos (si el aviso los trae) y hora. El texto original se guarda un momento en
   el almacenamiento privado de la app hasta que la app lo interpreta, y después
   se borra. Si guardas una compra, la app recuerda en qué cuenta va esa tarjeta
   (por sus últimos 4 dígitos); puedes olvidarlo desde la misma pantalla.
@@ -338,8 +341,8 @@ añade «Reportar un problema»: abre un formulario de Google Forms prellenado c
 datos técnicos, que pide iniciar sesión con Google y permite adjuntar capturas o
 videos (versión 1.10). 29 de noviembre de 2026 — se añade la captura
 automática por notificaciones, opcional, con el acceso a notificaciones de
-Android, que solo lee avisos de Google Wallet y SMS de bancos y los procesa en el
-teléfono; y la descarga de su archivo público de configuración desde GitHub
+Android, que solo lee avisos de Google Wallet y de bancos por SMS o Gmail y los
+procesa en el teléfono; y la descarga de su archivo público de configuración desde GitHub
 Pages (versión 1.11).
 
 ## Contacto
