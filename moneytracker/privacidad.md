@@ -7,7 +7,7 @@ lang: es
 
 **Responsable:** Didier Cruz
 **Aplicación:** MoneyTracker (`com.melo.moneytracker`)
-**Última actualización:** 23 de noviembre de 2026 (versión 1.10 de la app)
+**Última actualización:** 29 de noviembre de 2026 (versión 1.11 de la app)
 
 ---
 
@@ -32,6 +32,12 @@ teléfono**: la foto del ticket, el audio y el texto que se reconoce no se enví
 a nadie. Para funcionar, el escaneo usa componentes de Google Play services que
 envían a Google métricas técnicas de uso, y el dictado descarga una sola vez un
 modelo de reconocimiento de voz desde Hugging Face. Los detalles están abajo.
+
+**Desde la versión 1.11 puedes activar la captura automática.** Es opcional:
+si le das a MoneyTracker acceso a las notificaciones, lee **solo** los avisos de
+compra de Google Wallet y los SMS de alerta de tu banco, y los deja en «Por
+confirmar» para que no tengas que escribirlos. Todo ocurre **dentro de tu
+teléfono**; nada de lo que lee se envía a nadie. Los detalles están abajo.
 
 ## Qué datos se recopilan
 
@@ -134,6 +140,8 @@ aplicación y dentro de tu propio dispositivo**:
 | Fotos de comprobantes | Carpeta privada de la app | Las fotos que adjuntas a tus movimientos (hasta 6 por movimiento), incluidas las de tickets escaneados |
 | Modelo de dictado | Carpeta privada de la app | El modelo de reconocimiento de voz (unos 57 MB), solo si usaste «Dictar». No contiene datos tuyos; se borra al borrar los datos de la app o desinstalarla |
 | Archivos temporales | Caché privada de la app | La grabación de un dictado (se borra al convertirla en texto) y la copia de trabajo de un escaneo (se borra al volver a escanear si tiene más de 24 horas, al borrar los datos de la app o cuando Android limpia la caché) |
+| Captura automática | Base de datos local y almacenamiento privado de la app | Los avisos «Por confirmar» (monto, comercio, tarjeta, últimos 4 dígitos y hora), qué cuenta va con cada tarjeta y, por un momento, el texto del aviso hasta que la app lo interpreta. Solo si activaste la captura |
+| Configuración de la captura | Almacenamiento local de la app | La última copia del archivo público de configuración |
 | Tu preferencia de idioma | Almacenamiento local de la app | Únicamente si elegiste español o inglés |
 | Tu decisión sobre anuncios personalizados | Almacenamiento local de la app (lo guarda el SDK de Google) | Solo si te tocó el formulario de consentimiento (Europa, Reino Unido, Suiza) |
 
@@ -145,6 +153,45 @@ teléfono.
 La aplicación tiene además desactivada la copia de seguridad automática de
 Android (`allowBackup="false"`), de modo que tus datos financieros tampoco se
 copian a los servidores de Google.
+
+## Captura automática por notificaciones
+
+Desde la versión 1.11, en *Ajustes → Captura automática* puedes activar que
+MoneyTracker lea los avisos de tus compras. Es **opcional** y está apagada
+hasta que tú la activas.
+
+- **Qué permiso usa.** El acceso a notificaciones de Android. Al activarlo,
+  Android avisa que la app podrá leer «todas tus notificaciones»: es el permiso
+  general del sistema, pero MoneyTracker **solo usa lo que dice esta sección**.
+  Puedes quitarlo cuando quieras desde la misma pantalla o desde los ajustes de
+  Android.
+- **Qué lee.** Únicamente las notificaciones de compra de **Google Wallet** y,
+  de la app **Google Mensajes**, solo los SMS cuyo remitente es un banco de una
+  lista cerrada (hoy, Banco Agrícola y Banco Cuscatlán).
+- **Qué no lee.** Cualquier otra notificación se descarta **sin abrirla**: chats,
+  correos, redes sociales y demás apps. De Mensajes, la app primero mira quién
+  envía; si no es uno de esos bancos, **no lee el mensaje**. Tus SMS personales
+  nunca se leen, se guardan ni se cuentan.
+- **Qué guarda.** De cada aviso reconocido: monto, comercio, nombre de la
+  tarjeta, últimos 4 dígitos y hora. El texto original se guarda un momento en
+  el almacenamiento privado de la app hasta que la app lo interpreta, y después
+  se borra. Si guardas una compra, la app recuerda en qué cuenta va esa tarjeta
+  (por sus últimos 4 dígitos); puedes olvidarlo desde la misma pantalla.
+- **Nada se guarda como movimiento por su cuenta.** Lo leído queda en «Por
+  confirmar»: tú revisas y decides qué guardar o descartar. Lo que no confirmas
+  se borra solo a los 90 días.
+- **Nada sale de tu teléfono.** La lectura y la interpretación se hacen en el
+  dispositivo. Ningún aviso, monto ni comercio se envía al desarrollador, a
+  Google ni a nadie más.
+
+**Configuración remota de la captura.** Para poder pausar la captura si falla
+con un banco o con un modelo de teléfono, la app descarga cada pocas horas un
+archivo público de configuración desde `didier-cruz.github.io` (GitHub Pages).
+Es una descarga sin datos tuyos: no envía identificadores, montos ni nada de tus
+notificaciones. Como cualquier conexión a internet, GitHub recibe la dirección
+IP del teléfono y la trata según su [declaración de
+privacidad](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+Solo ocurre en versiones que incluyen la captura.
 
 ## Respaldo de tus datos
 
@@ -289,7 +336,11 @@ Google ML Kit y la descarga del modelo de dictado desde Hugging Face; y el
 recordatorio local de respaldo (versión 1.9). 23 de noviembre de 2026 — se
 añade «Reportar un problema»: abre un formulario de Google Forms prellenado con
 datos técnicos, que pide iniciar sesión con Google y permite adjuntar capturas o
-videos (versión 1.10).
+videos (versión 1.10). 29 de noviembre de 2026 — se añade la captura
+automática por notificaciones, opcional, con el acceso a notificaciones de
+Android, que solo lee avisos de Google Wallet y SMS de bancos y los procesa en el
+teléfono; y la descarga de su archivo público de configuración desde GitHub
+Pages (versión 1.11).
 
 ## Contacto
 
