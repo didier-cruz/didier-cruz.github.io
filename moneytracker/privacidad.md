@@ -7,7 +7,7 @@ lang: es
 
 **Responsable:** Didier Cruz
 **Aplicación:** MoneyTracker (`com.melo.moneytracker`)
-**Última actualización:** 29 de noviembre de 2026 (versión 1.11 de la app)
+**Última actualización:** 2 de diciembre de 2026
 
 ---
 
@@ -19,8 +19,8 @@ cuotas, préstamos y fotos de comprobantes— se guarda **únicamente en el
 almacenamiento privado de tu dispositivo**. No existe ningún servidor al que
 enviarla: la aplicación no tiene cuentas de usuario y no requiere registro.
 
-**Desde la versión 1.7, la aplicación muestra anuncios** de Google AdMob en
-las pantallas Balance y Análisis. Para eso usa internet, y el SDK de anuncios de
+**Desde la versión 1.7, la aplicación muestra anuncios** de Google AdMob al
+pie de la pantalla Balance (en versiones anteriores, también en Análisis). Para eso usa internet, y el SDK de anuncios de
 Google recopila algunos datos técnicos del dispositivo (no tus finanzas), como
 se explica abajo. Quienes ya usaban la aplicación con movimientos registrados
 antes de la versión 1.7 no ven anuncios, y en su caso la aplicación no se
@@ -343,7 +343,9 @@ videos (versión 1.10). 29 de noviembre de 2026 — se añade la captura
 automática por notificaciones, opcional, con el acceso a notificaciones de
 Android, que solo lee avisos de Google Wallet y de bancos por SMS o Gmail y los
 procesa en el teléfono; y la descarga de su archivo público de configuración desde GitHub
-Pages (versión 1.11).
+Pages (versión 1.11). 2 de diciembre de 2026 — el anuncio queda
+solo en Balance: la pantalla Análisis se retira y sus gráficos pasan a otras
+pantallas; no cambia qué datos se recopilan.
 
 ## Contacto
 
