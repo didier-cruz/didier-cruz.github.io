@@ -202,10 +202,46 @@ receipt photos. It works like this:
 - **Restoring** replaces the app's data with the data in the file you pick. The
   file is read on your phone; nothing is sent to any server.
 
+### Backup to Google Drive
+
+In versions that include it, you can keep your backup in **your own Google
+Drive** instead of saving or sharing it by hand. It is **optional** and works
+like this:
+
+- **You connect it.** The first time, Google shows its permission screen and
+  you pick the account. MoneyTracker asks for **a single permission**: to see,
+  create and delete **its own files** in a hidden folder of your Drive (the
+  "application data folder"). **It cannot see, open or change any other file**
+  in your Drive, and you do not see that folder in the Drive app.
+- **What it uploads.** Only the backup file, **always encrypted with your
+  password** (a password is required for Drive), plus this technical data to
+  list it: date, app version and phone model. Google stores the encrypted file;
+  without your password neither Google nor we can read it.
+- **How many copies.** The 2 newest are kept; when a new one is uploaded, the
+  app deletes the older ones from that folder. They use **your** Google account
+  storage.
+- **Restoring** downloads the backup to your phone, decrypts it there with your
+  password and replaces the app's data.
+- **We receive nothing.** The file goes straight from your phone to your Google
+  Drive. There is no MoneyTracker server in between, and Drive access is used
+  **only** to save, list, download and delete your backups.
+- **Disconnecting.** On the Backup screen, "Disconnect Google Drive" revokes
+  the permission. You can also remove it at
+  [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+  Backups already in Drive are not deleted when you disconnect or uninstall the
+  app; you can delete them from the Google Drive settings (*Manage apps →
+  MoneyTracker → Delete hidden app data*).
+
+MoneyTracker's use and transfer to any other app of information received from
+Google APIs will adhere to the [Google API Services User Data
+Policy](https://developers.google.com/terms/api-services-user-data-policy),
+including the Limited Use requirements.
+
 ## Who we share your data with
 
 **Your financial data: no one.** It only leaves the app if you choose to: by
-sharing a backup file, as described above, or by attaching a screenshot that
+sharing a backup file or uploading it, encrypted, to your Google Drive, as
+described above, or by attaching a screenshot that
 shows it to a problem report.
 
 **The technical data in the section above is received by Google** (Google LLC) as
