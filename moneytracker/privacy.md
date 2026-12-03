@@ -7,7 +7,7 @@ lang: en
 
 **Controller:** Didier Cruz
 **Application:** MoneyTracker (`com.melo.moneytracker`)
-**Last updated:** 2 December 2026 (app version 1.14)
+**Last updated:** 2 December 2026 (app version 1.15)
 
 ---
 
@@ -146,6 +146,12 @@ your financial data is not copied to Google's servers either.
 Since version 1.11, in *Settings → Automatic capture* you can let MoneyTracker
 read your purchase alerts. It is **optional** and stays off until you turn it on.
 
+- **El Salvador only.** Capture only recognizes alerts from Salvadoran banks, so
+  it is only offered on phones in El Salvador. To tell, the app checks on the
+  phone itself the country of the SIM and of the mobile network (no permission
+  needed), or the time zone if there is no SIM. That value is not stored or sent
+  to anyone. Outside El Salvador the option does not appear and, if it was on,
+  it is turned off.
 - **Which permission it uses.** Android's notification access. When you turn it
   on, Android warns that the app will be able to read "all your notifications":
   that is the system's general permission, but MoneyTracker **only does what this
@@ -362,6 +368,8 @@ Balance only: the Analysis screen is retired and its charts move to other
 screens; the data collected does not change. 2 December 2026 — adds the optional
 backup to your own Google Drive, always encrypted with your password and kept in
 the app's private folder, with the Google API Limited Use statement (version 1.14).
+2 December 2026 — automatic capture is limited to El Salvador, based on the SIM
+or network country, checked only on the phone (version 1.15).
 
 ## Contact
 
