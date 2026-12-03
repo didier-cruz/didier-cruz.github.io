@@ -7,7 +7,7 @@ lang: en
 
 **Controller:** Didier Cruz
 **Application:** MoneyTracker (`com.melo.moneytracker`)
-**Last updated:** 2 December 2026
+**Last updated:** 2 December 2026 (app version 1.14)
 
 ---
 
@@ -359,7 +359,9 @@ Wallet alerts and bank alerts by text message or Gmail and processes them on the
 phone; and the
 download of its public settings file from GitHub Pages (version 1.11). 2 December 2026 — the ad now shows on
 Balance only: the Analysis screen is retired and its charts move to other
-screens; the data collected does not change.
+screens; the data collected does not change. 2 December 2026 — adds the optional
+backup to your own Google Drive, always encrypted with your password and kept in
+the app's private folder, with the Google API Limited Use statement (version 1.14).
 
 ## Contact
 
