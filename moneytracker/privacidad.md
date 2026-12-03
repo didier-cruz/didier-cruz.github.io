@@ -7,7 +7,7 @@ lang: es
 
 **Responsable:** Didier Cruz
 **Aplicación:** MoneyTracker (`com.melo.moneytracker`)
-**Última actualización:** 2 de diciembre de 2026
+**Última actualización:** 2 de diciembre de 2026 (versión 1.14 de la app)
 
 ---
 
@@ -380,7 +380,10 @@ Android, que solo lee avisos de Google Wallet y de bancos por SMS o Gmail y los
 procesa en el teléfono; y la descarga de su archivo público de configuración desde GitHub
 Pages (versión 1.11). 2 de diciembre de 2026 — el anuncio queda
 solo en Balance: la pantalla Análisis se retira y sus gráficos pasan a otras
-pantallas; no cambia qué datos se recopilan.
+pantallas; no cambia qué datos se recopilan. 2 de diciembre de 2026 — se añade
+el respaldo opcional en tu propio Google Drive, siempre cifrado con tu
+contraseña y en la carpeta privada de la app, con la declaración de uso
+limitado de las APIs de Google (versión 1.14).
 
 ## Contacto
 
