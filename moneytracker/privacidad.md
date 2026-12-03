@@ -7,7 +7,7 @@ lang: es
 
 **Responsable:** Didier Cruz
 **Aplicación:** MoneyTracker (`com.melo.moneytracker`)
-**Última actualización:** 2 de diciembre de 2026 (versión 1.14 de la app)
+**Última actualización:** 2 de diciembre de 2026 (versión 1.15 de la app)
 
 ---
 
@@ -160,6 +160,12 @@ Desde la versión 1.11, en *Ajustes → Captura automática* puedes activar que
 MoneyTracker lea los avisos de tus compras. Es **opcional** y está apagada
 hasta que tú la activas.
 
+- **Solo en El Salvador.** La captura reconoce únicamente avisos de bancos
+  salvadoreños, así que solo se ofrece en teléfonos de El Salvador. Para saberlo,
+  la app mira en el propio teléfono el país de la SIM y el de la red móvil (sin
+  pedir permisos), o la zona horaria si no hay SIM. Ese dato no se guarda ni se
+  envía a nadie. Fuera de El Salvador la opción no aparece y, si estaba
+  activada, se apaga.
 - **Qué permiso usa.** El acceso a notificaciones de Android. Al activarlo,
   Android avisa que la app podrá leer «todas tus notificaciones»: es el permiso
   general del sistema, pero MoneyTracker **solo usa lo que dice esta sección**.
@@ -383,7 +389,9 @@ solo en Balance: la pantalla Análisis se retira y sus gráficos pasan a otras
 pantallas; no cambia qué datos se recopilan. 2 de diciembre de 2026 — se añade
 el respaldo opcional en tu propio Google Drive, siempre cifrado con tu
 contraseña y en la carpeta privada de la app, con la declaración de uso
-limitado de las APIs de Google (versión 1.14).
+limitado de las APIs de Google (versión 1.14). 2 de diciembre de 2026 — la
+captura automática queda limitada a El Salvador, según el país de la SIM o de la
+red, que se consulta solo en el teléfono (versión 1.15).
 
 ## Contacto
 
