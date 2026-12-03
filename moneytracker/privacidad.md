@@ -216,10 +216,45 @@ tus fotos de comprobantes. Funciona así:
 - **Restaurar** reemplaza los datos de la aplicación por los del archivo que
   elijas. El archivo se lee en tu teléfono; nada se envía a ningún servidor.
 
+### Respaldo en Google Drive
+
+En las versiones que lo incluyen, puedes guardar el respaldo en **tu propio
+Google Drive** en vez de guardarlo o compartirlo a mano. Es **opcional** y
+funciona así:
+
+- **Tú lo conectas.** La primera vez, Google te muestra su pantalla de permiso
+  y eliges la cuenta. MoneyTracker pide **un solo permiso**: ver, crear y borrar
+  **sus propios archivos** en una carpeta oculta de tu Drive (la «carpeta de
+  datos de la aplicación»). **No puede ver, abrir ni modificar ningún otro
+  archivo** de tu Drive, y tú no ves esa carpeta en la app de Drive.
+- **Qué sube.** Solo el archivo de respaldo, **siempre cifrado con tu
+  contraseña** (en Drive la contraseña es obligatoria), y estos datos técnicos
+  para listarlo: fecha, versión de la app y modelo del teléfono. Google guarda
+  el archivo cifrado; sin tu contraseña, ni Google ni nosotros podemos leerlo.
+- **Cuántas copias.** Se guardan las 2 más nuevas; al subir una nueva, la app
+  borra las más viejas de esa carpeta. Ocupan espacio de **tu** cuenta de Google.
+- **Restaurar** descarga el respaldo a tu teléfono, lo descifra ahí con tu
+  contraseña y reemplaza los datos de la app.
+- **Nosotros no recibimos nada.** El archivo va directo de tu teléfono a tu
+  Google Drive. No hay ningún servidor de MoneyTracker en medio, y el acceso a
+  Drive se usa **solo** para guardar, listar, descargar y borrar tus respaldos.
+- **Desconectar.** En la pantalla Respaldo, «Desconectar Google Drive» retira el
+  permiso. También puedes quitarlo desde
+  [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+  Los respaldos que ya estén en Drive no se borran al desconectar ni al
+  desinstalar la app; puedes eliminarlos desde la configuración de Google Drive
+  (*Administrar apps → MoneyTracker → Borrar datos ocultos de la app*).
+
+El uso y la transferencia a cualquier otra aplicación de la información
+recibida de las APIs de Google cumplirá la [Política de datos de usuario de los
+servicios de las APIs de Google](https://developers.google.com/terms/api-services-user-data-policy),
+incluidos los requisitos de uso limitado.
+
 ## Con quién se comparten tus datos
 
 **Tus datos financieros, con nadie.** Solo salen de la aplicación si tú lo
-decides: al compartir un archivo de respaldo, como se explica arriba, o si
+decides: al compartir un archivo de respaldo o subirlo cifrado a tu Google
+Drive, como se explica arriba, o si
 adjuntas a un reporte de problema una captura que los muestre.
 
 **Los datos técnicos de la sección anterior los recibe Google** (Google LLC),
