@@ -7,17 +7,20 @@ lang: es
 
 **Responsable:** Didier Cruz
 **Aplicación:** MoneyTracker (`com.melo.moneytracker`)
-**Última actualización:** 2 de diciembre de 2026 (versión 1.15 de la app)
+**Última actualización:** 5 de diciembre de 2026 (versión 1.17 de la app)
 
 ---
 
 ## Resumen
 
-**Tus datos financieros nunca salen de tu teléfono.** Toda la información que
+**Tus datos financieros se guardan en tu teléfono.** Toda la información que
 registras —cuentas, movimientos, categorías, metas, presupuestos, compras a
-cuotas, préstamos y fotos de comprobantes— se guarda **únicamente en el
-almacenamiento privado de tu dispositivo**. No existe ningún servidor al que
-enviarla: la aplicación no tiene cuentas de usuario y no requiere registro.
+cuotas, préstamos y fotos de comprobantes— se guarda en el **almacenamiento
+privado de tu dispositivo**. MoneyTracker no tiene servidor: la aplicación no
+tiene cuentas de usuario y no requiere registro. Solo salen del teléfono si
+**tú** decides hacer un respaldo: en un archivo que guardas donde quieras o,
+de forma opcional, en tu propio Google Drive, cifrado con tu contraseña (ver
+«Respaldo en Google Drive»).
 
 **Desde la versión 1.7, la aplicación muestra anuncios** de Google AdMob al
 pie de la pantalla Balance (en versiones anteriores, también en Análisis). Para eso usa internet, y el SDK de anuncios de
@@ -147,8 +150,8 @@ aplicación y dentro de tu propio dispositivo**:
 
 Ese almacenamiento es privado: el sistema operativo Android impide que otras
 aplicaciones accedan a él. Nadie más puede leerlo, y nosotros tampoco — no
-tenemos forma técnica de hacerlo, porque esa información nunca sale de tu
-teléfono.
+tenemos forma técnica de hacerlo, porque no tenemos servidor y esa información
+no se nos envía.
 
 La aplicación tiene además desactivada la copia de seguridad automática de
 Android (`allowBackup="false"`), de modo que tus datos financieros tampoco se
