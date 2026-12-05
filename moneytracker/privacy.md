@@ -7,16 +7,19 @@ lang: en
 
 **Controller:** Didier Cruz
 **Application:** MoneyTracker (`com.melo.moneytracker`)
-**Last updated:** 2 December 2026 (app version 1.15)
+**Last updated:** 5 December 2026 (app version 1.17)
 
 ---
 
 ## Summary
 
-**Your financial data never leaves your phone.** Everything you record —
+**Your financial data is stored on your phone.** Everything you record —
 accounts, movements, categories, goals, budgets, installment purchases, loans and
-receipt photos — is stored **only in your device's private storage**. There is no
-server to send it to: the app has no user accounts and requires no sign-up.
+receipt photos — is stored in **your device's private storage**. MoneyTracker has
+no server: the app has no user accounts and requires no sign-up. It only leaves
+your phone if **you** choose to make a backup: to a file you keep wherever you
+like or, optionally, to your own Google Drive, encrypted with your password (see
+"Backup to Google Drive").
 
 **Since version 1.7, the app shows Google AdMob ads** at the bottom of the Balance
 screen (in earlier versions, also on Analysis). To do so it uses the internet, and Google's ads SDK collects some
@@ -136,7 +139,7 @@ own device**:
 
 That storage is private: Android prevents other apps from reading it. No one else
 can access it, and neither can we — we have no technical means to do so, because
-the information never leaves your phone.
+we have no server and the information is not sent to us.
 
 The app also has Android's automatic backup disabled (`allowBackup="false"`), so
 your financial data is not copied to Google's servers either.
