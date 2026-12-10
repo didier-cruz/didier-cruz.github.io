@@ -1,0 +1,147 @@
+<!doctype html>
+<!--
+  Puente a la ficha de MoneyTracker en Google Play, para enlaces desde redes
+  (bio e historias de Instagram, por ejemplo).
+
+  Por qué existe: el navegador interno de Instagram abre
+  `https://play.google.com/...` como página web y, en algunos teléfonos
+  (visto en un Honor con MagicOS), no salta a la app de Play Store. Esta
+  página pide abrir la app de Play directamente con un enlace `intent://`
+  de Android; si el teléfono no lo permite, Android carga la ficha web
+  (`S.browser_fallback_url`). Fuera de Android va directo a la ficha web.
+
+  La espera de ~1 s no arregla nada por sí sola: solo deja ver el loader
+  antes de saltar. El botón está porque algunos navegadores internos solo
+  abren otra app tras un toque del usuario.
+
+  `?utm_source=instagram` (o cualquier `utm_*`) pasa a Play como
+  `referrer`, y Play Console lo muestra en «Adquisición de usuarios».
+
+  Sin front matter: Jekyll la copia tal cual, sin el tema del sitio.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>MoneyTracker en Google Play</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #FFFFFF;
+    background:
+      radial-gradient(ellipse 600px 600px at 50% 45%, rgba(156,154,200,0.25), rgba(156,154,200,0) 65%),
+      linear-gradient(160deg, #050080 0%, #010062 45%, #00004A 100%);
+    text-align: center;
+  }
+  main { max-width: 360px; width: 100%; }
+  .icon {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 24px;
+    border-radius: 26px;
+    background: #010062;
+    box-shadow: 0 0 0 2px rgba(156,154,200,0.45), 0 20px 40px rgba(0,0,10,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .name { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin: 0 0 28px; }
+  .name span { color: #C7FF70; }
+  .spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    border: 4px solid rgba(199,255,112,0.25);
+    border-top-color: #C7FF70;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+  .status { margin: 0 0 32px; font-size: 17px; color: #E4E4EC; }
+  .button {
+    display: block;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 999px;
+    background: #C7FF70;
+    color: #010062;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .hint { margin: 18px 0 0; font-size: 14px; line-height: 1.4; color: #9C9AC8; }
+</style>
+</head>
+<body>
+<main>
+  <div class="icon" aria-hidden="true">
+    <svg width="76" height="76" viewBox="0 0 48 48">
+      <g transform="translate(0,3)">
+        <rect x="12" y="6" width="15" height="14" rx="2" fill="#8CC63F" transform="rotate(-14 19.5 13)"/>
+        <rect x="15" y="8" width="16" height="14" rx="2" fill="#5CA41B" transform="rotate(-5 23 15)"/>
+        <rect x="18" y="11" width="16" height="13" rx="2" fill="#C7FF70" transform="rotate(6 26 17.5)"/>
+        <circle cx="26" cy="17" r="3.2" fill="#010062"/>
+        <rect x="7" y="19" width="34" height="19" rx="3" fill="#9C9AC8"/>
+        <path d="M7,19 L24,30 L41,19 Z" fill="#010062"/>
+      </g>
+    </svg>
+  </div>
+  <p class="name">Money<span>Tracker</span></p>
+  <div class="spinner" role="progressbar" aria-label="Abriendo Google Play"></div>
+  <p class="status" id="status">Abriendo Google Play…</p>
+  <a class="button" id="open" href="https://play.google.com/store/apps/details?id=com.melo.moneytracker">Abrir en Google Play</a>
+  <p class="hint" id="hint">Si no se abre solo, toca el botón.</p>
+</main>
+<script>
+  (function () {
+    var PACKAGE = 'com.melo.moneytracker';
+    var params = new URLSearchParams(location.search);
+
+    // utm_* -> referrer de Play (Play Console > Adquisición de usuarios).
+    var utm = [];
+    params.forEach(function (value, key) {
+      if (/^utm_[a-z]+$/.test(key) && value) {
+        utm.push(key + '=' + encodeURIComponent(value));
+      }
+    });
+    var query = 'id=' + PACKAGE;
+    if (utm.length > 0) {
+      query += '&referrer=' + encodeURIComponent(utm.join('&'));
+    }
+
+    var webUrl = 'https://play.google.com/store/apps/details?' + query;
+    var isAndroid = /Android/i.test(navigator.userAgent);
+    var target = isAndroid
+      ? 'intent://details?' + query +
+        '#Intent;scheme=market;package=com.android.vending;' +
+        'S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end'
+      : webUrl;
+
+    var lang = (navigator.language || 'es').toLowerCase();
+    if (lang.indexOf('es') !== 0) {
+      document.documentElement.lang = 'en';
+      document.title = 'MoneyTracker on Google Play';
+      document.getElementById('status').textContent = 'Opening Google Play…';
+      document.getElementById('open').textContent = 'Open in Google Play';
+      document.getElementById('hint').textContent = "If it doesn't open, tap the button.";
+      document.querySelector('.spinner').setAttribute('aria-label', 'Opening Google Play');
+    }
+
+    var button = document.getElementById('open');
+    button.href = target;
+
+    setTimeout(function () {
+      location.href = target;
+    }, 1000);
+  })();
+</script>
+</body>
+</html>
