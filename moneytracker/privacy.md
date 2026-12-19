@@ -7,7 +7,7 @@ lang: en
 
 **Controller:** Didier Cruz
 **Application:** MoneyTracker (`com.melo.moneytracker`)
-**Last updated:** 5 December 2026 (app version 1.17)
+**Last updated:** 18 December 2026 (app version 1.19)
 
 ---
 
@@ -263,8 +263,8 @@ and, in Europe, according to what you accept in the consent form.
 "Dictate", as explained above. Neither carries your financial data, your photos
 or your voice.
 
-**Problem reports** reach the developer through Google Forms, only if you send
-one (see the next section).
+**Problem reports and "Contact us" messages** reach the developer through
+Google Forms, only if you send one (see the next sections).
 
 Beyond that, MoneyTracker includes no other analytics, automatic crash
 reporting or social media services.
@@ -292,7 +292,29 @@ optional and works like this:
 
 We receive only what you send in the form. We use it to find and fix the
 problem and delete it once it is no longer needed; if you want it deleted
-sooner, write to the contact email. Google processes the form under its
+sooner, write to us through "Contact us". Google processes the form under its
+[privacy policy](https://policies.google.com/privacy).
+
+## Contact us
+
+In *Settings → About → Contact us* (or through the
+[contact form](https://didier-cruz.github.io/moneytracker/contact.html)) you can send us questions, suggestions or requests about
+your data. It is optional and works like this:
+
+- **The app only opens a Google Forms form in your browser.** It sends nothing
+  on its own: you write the message and decide whether to send it.
+- **No sign-in is needed** and no Google account is required, and the form does
+  not accept file uploads.
+- **We receive the reason and your message**, plus the app version and the
+  language, which the app pre-fills so we can understand your case. **It never
+  includes your financial data**; please don't write balances, account numbers
+  or passwords in the message: we don't need them.
+- **Your email and your name are optional:** leave them only if you want us to
+  reply.
+
+We use your message only to reply or to handle what you ask, and delete it once
+it is no longer needed; you can ask us to delete it sooner through the same
+form. Google processes the form under its
 [privacy policy](https://policies.google.com/privacy).
 
 ## How long your data is kept, and how to erase it
@@ -336,8 +358,8 @@ MoneyTracker those rights are satisfied by design for your financial data: **you
 already hold all of it, on your device, and only you can view, change or delete
 it.**
 
-If you sent us a problem report, you can ask us what we received or to delete
-it, along with its attachments, by writing to the contact email.
+If you sent us a problem report or a message, you can ask us what we received
+or to delete it, along with its attachments, through "Contact us".
 
 For ad data, Google is responsible: you can exercise your rights with Google,
 withdraw or change your consent from "Ad privacy" (in Europe) and reset your
@@ -372,13 +394,15 @@ screens; the data collected does not change. 2 December 2026 — adds the option
 backup to your own Google Drive, always encrypted with your password and kept in
 the app's private folder, with the Google API Limited Use statement (version 1.14).
 2 December 2026 — automatic capture is limited to El Salvador, based on the SIM
-or network country, checked only on the phone (version 1.15).
+or network country, checked only on the phone (version 1.15). 18 December
+2026 — adds "Contact us", a Google Forms form with no sign-in, which replaces the
+contact email (version 1.19).
 
 ## Contact
 
-For any question about this policy, write to:
-
-**didier.cruz.work@gmail.com**
+For any question about this policy, write to us from *Settings → About →
+Contact us* in the app or through the **[contact form](https://didier-cruz.github.io/moneytracker/contact.html)**, no sign-in
+needed.
 
 ---
 

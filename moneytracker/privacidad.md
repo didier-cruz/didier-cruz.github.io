@@ -7,7 +7,7 @@ lang: es
 
 **Responsable:** Didier Cruz
 **Aplicación:** MoneyTracker (`com.melo.moneytracker`)
-**Última actualización:** 5 de diciembre de 2026 (versión 1.17 de la app)
+**Última actualización:** 18 de diciembre de 2026 (versión 1.19 de la app)
 
 ---
 
@@ -277,8 +277,9 @@ tickets, y **la descarga del modelo de dictado** la atiende Hugging Face solo si
 usas «Dictar», como se explica arriba. Ninguna de las dos lleva tus datos
 financieros, tus fotos ni tu voz.
 
-**Los reportes de problemas** los recibe el desarrollador a través de Google
-Forms, solo si tú envías uno (ver la sección siguiente).
+**Los reportes de problemas y los mensajes de «Contáctanos»** los recibe el
+desarrollador a través de Google Forms, solo si tú envías uno (ver las
+secciones siguientes).
 
 Fuera de eso, MoneyTracker no incorpora otros servicios de analítica, informes
 automáticos de errores ni redes sociales.
@@ -306,8 +307,30 @@ Es opcional y funciona así:
 
 Recibimos únicamente lo que envías en el formulario. Lo usamos para encontrar y
 arreglar el problema y lo borramos cuando ya no hace falta; si quieres que lo
-borremos antes, escríbenos al correo de contacto. Google procesa el formulario
+borremos antes, escríbenos desde «Contáctanos». Google procesa el formulario
 según su [política de privacidad](https://policies.google.com/privacy).
+
+## Contáctanos
+
+En *Ajustes → Acerca de → Contáctanos* (o desde el
+[formulario de contacto](https://didier-cruz.github.io/moneytracker/contacto.html)) puedes escribirnos dudas, sugerencias o
+pedidos sobre tus datos. Es opcional y funciona así:
+
+- **La aplicación solo abre un formulario de Google Forms en tu navegador.** No
+  envía nada por su cuenta: tú escribes el mensaje y decides si lo envías.
+- **No hace falta iniciar sesión** ni tener cuenta de Google, y el formulario no
+  permite adjuntar archivos.
+- **Recibimos el motivo y tu mensaje**, y la versión de la app y el idioma, que
+  la aplicación prellena para entender tu caso. **Nunca incluye tus datos
+  financieros**; no escribas en el mensaje saldos, números de cuenta ni
+  contraseñas: no los necesitamos.
+- **Tu correo y tu nombre son opcionales:** déjalos solo si quieres que te
+  respondamos.
+
+Usamos tu mensaje solo para responderte o atender lo que pides, y lo borramos
+cuando ya no hace falta; puedes pedirnos que lo borremos antes desde el mismo
+formulario. Google procesa el formulario según su
+[política de privacidad](https://policies.google.com/privacy).
 
 ## Cuánto tiempo se conservan tus datos, y cómo eliminarlos
 
@@ -353,9 +376,9 @@ MoneyTracker esos derechos se cumplen por diseño para tus datos financieros: **
 ya posees todos tus datos, en tu dispositivo, y solo tú puedes consultarlos,
 modificarlos o borrarlos.**
 
-Si nos enviaste un reporte de problema, puedes pedirnos que te digamos qué
-recibimos o que lo borremos, junto con sus adjuntos, escribiendo al correo de
-contacto.
+Si nos enviaste un reporte de problema o un mensaje, puedes pedirnos que te
+digamos qué recibimos o que lo borremos, junto con sus adjuntos, desde
+«Contáctanos».
 
 Para los datos de anuncios, el responsable es Google: puedes ejercer tus
 derechos con Google, retirar o cambiar tu consentimiento desde «Privacidad de
@@ -394,13 +417,15 @@ el respaldo opcional en tu propio Google Drive, siempre cifrado con tu
 contraseña y en la carpeta privada de la app, con la declaración de uso
 limitado de las APIs de Google (versión 1.14). 2 de diciembre de 2026 — la
 captura automática queda limitada a El Salvador, según el país de la SIM o de la
-red, que se consulta solo en el teléfono (versión 1.15).
+red, que se consulta solo en el teléfono (versión 1.15). 18 de diciembre de
+2026 — se añade «Contáctanos», un formulario de Google Forms sin inicio de
+sesión, que reemplaza al correo de contacto (versión 1.19).
 
 ## Contacto
 
-Para cualquier duda sobre esta política, escribe a:
-
-**didier.cruz.work@gmail.com**
+Para cualquier duda sobre esta política, escríbenos desde *Ajustes → Acerca de
+→ Contáctanos* en la aplicación o desde el
+**[formulario de contacto](https://didier-cruz.github.io/moneytracker/contacto.html)**, sin iniciar sesión.
 
 ---
 
